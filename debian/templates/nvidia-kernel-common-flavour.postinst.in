@@ -83,8 +83,20 @@ get_newest_kernel() {
     echo $NEWEST_KERNEL
 }
 
+# Regenerate module dependencies for every installed kernel, so that the
+# search order in /lib/depmod.d/nvidia-graphics-drivers-depmod.conf applies.
+update_depmod() {
+    command -v depmod >/dev/null 2>&1 || return 0
+    for dir in /lib/modules/*; do
+        [ -e "$dir/modules.dep" ] || continue
+        depmod -a "${dir##*/}" || true
+    done
+}
+
 case "$1" in
     configure)
+        update_depmod
+
         CURRENT_KERNEL=$(uname -r)
         NEWEST_KERNEL=$(get_newest_kernel "$CURRENT_KERNEL")
 

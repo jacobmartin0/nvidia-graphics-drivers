@@ -1,0 +1,14 @@
+# Installed by nvidia-kernel-common-#FLAVOUR#.
+#
+# Kernel module packages for other NVIDIA driver branches (for example
+# linux-modules-nvidia-<branch>-<kernel>) can stay installed after switching
+# branches, and they ship modules with the same names. Without this file
+# depmod picks between them in directory order, which can load a kernel
+# module that does not match the installed userspace driver.
+#
+# Search this branch's open and proprietary kernel module directories before
+# the rest of kernel/. updates/ (DKMS) is listed first so it keeps taking
+# precedence, as in ubuntu.conf. This file must sort before ubuntu.conf:
+# directories listed after its "built-in" entry would rank below the rest of
+# kernel/.
+search updates kernel/nvidia-#LRMDIRNAME#-open kernel/nvidia-#LRMDIRNAME#
